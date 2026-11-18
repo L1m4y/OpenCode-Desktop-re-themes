@@ -26,13 +26,13 @@ payload_offset = 16 + d + pad
 
 `pad` is not an alignment assumption. It is read from the header
 (`pad = b - d - 8`) and validated against `c`. The versions observed so far use
-0 to 3 bytes. A real 2.2.7 archive starts with:
+0 to 3 bytes. A real 2.3.2 archive starts with:
 
 ```text
-4, 3112782, 3112778, 3112772
+4, 3115666, 3115662, 3115658
 ```
 
-That gives `pad = 2` and `payload_offset = 3112790`.
+That gives `pad = 0` and `payload_offset = 3115674`.
 
 `oc_theme/asar.py` rejects any archive whose header does not satisfy these
 relationships, so a future format change fails loudly instead of producing a
