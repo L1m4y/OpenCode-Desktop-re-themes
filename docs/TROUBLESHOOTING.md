@@ -123,6 +123,7 @@ development.
 
 | Version | Notes |
 | --- | --- |
+| 2.4.2 | `main-CUPJjWAj.js`, padding 1, 36 stock themes. Function and variable names changed again (Lo: `r6t` → `p6t`); lazy import wrapper still `X`; registry still a `Map`; palette patterns unchanged. |
 | 2.4.0 | `main-DoxG7_yM.js`, padding 3, 36 stock themes. Function and variable names changed again (Lo: `f0t` → `r6t`); lazy import wrapper still `X`; registry still a `Map`; palette patterns unchanged. |
 | 2.3.2 | `main-DJeK9LOU.js`, padding 0, 36 stock themes. Function and variable names changed again (Lo: `x0t` → `f0t`); lazy import wrapper still `X`; registry still a `Map`; palette patterns unchanged. |
 | 2.3.0 | `main-CEQaLS28.js`, padding 2, 36 stock themes. Registry is now a `Map` (`new Map(Object.entries({...}))`); lazy import wrapper still `X`; theme variable names changed but the palette patterns are unchanged. |
