@@ -123,6 +123,7 @@ development.
 
 | Version | Notes |
 | --- | --- |
+| 2.4.3 | `main-zAID91sB.js`, padding 3, 47 stock themes. Wrapper changed from `X` to `Z`; Lo() renamed again (`p6t` → `B6t`); theme establishment now uses `.textContent=u` and `.dataset.theme=t`; CSS flat built with `K3t(a)` inside `U6t()`; background derived from `H6t(...)`. 11 new themes added; existing themes recalibrated for WCAG 2.2 contrast. |
 | 2.4.2 | `main-CUPJjWAj.js`, padding 1, 36 stock themes. Function and variable names changed again (Lo: `r6t` → `p6t`); lazy import wrapper still `X`; registry still a `Map`; palette patterns unchanged. |
 | 2.4.0 | `main-DoxG7_yM.js`, padding 3, 36 stock themes. Function and variable names changed again (Lo: `f0t` → `r6t`); lazy import wrapper still `X`; registry still a `Map`; palette patterns unchanged. |
 | 2.3.2 | `main-DJeK9LOU.js`, padding 0, 36 stock themes. Function and variable names changed again (Lo: `x0t` → `f0t`); lazy import wrapper still `X`; registry still a `Map`; palette patterns unchanged. |

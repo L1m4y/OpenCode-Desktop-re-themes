@@ -26,13 +26,13 @@ payload_offset = 16 + d + pad
 
 `pad` is not an alignment assumption. It is read from the header
 (`pad = b - d - 8`) and validated against `c`. The versions observed so far use
-0 to 3 bytes. A real 2.4.2 archive starts with:
+0 to 3 bytes. A real 2.4.3 archive starts with:
 
 ```text
-4, 3122570, 3122566, 3122565
+4, 3133059, 3133055, 3133051
 ```
 
-That gives `pad = 1` and `payload_offset = 3122582`.
+That gives `pad = 3` and `payload_offset = 3133070`.
 
 `oc_theme/asar.py` rejects any archive whose header does not satisfy these
 relationships, so a future format change fails loudly instead of producing a
@@ -144,19 +144,21 @@ The theme application function builds the CSS string and assigns it to the
 `<style>` element:
 
 ```js
-izt().textContent=s,document.documentElement.dataset.theme=t,document.documentElement.dataset.colorScheme=n
+B6t().textContent=u,document.documentElement.dataset.theme=t,document.documentElement.dataset.colorScheme=n
 ```
 
 The builder inserts a guarded prefix:
 
 ```js
-t===`graphite`&&n===`dark`&&(s+=`:root{...}`),
+t===`graphite`&&n===`dark`&&(u+=`:root{...}`),
 ```
 
 The guard means the extra CSS is only added when the selected theme is ours and
 the app is in dark mode, so other themes keep their original appearance and light
 mode stays readable. The builder reads both variable names from the anchor; they
-are not hard-coded.
+are not hard-coded. In 2.4.3 the CSS string is assembled by `K3t(a)` inside
+`U6t()` and the background color is derived from `H6t(...)` instead of being
+hard-coded, but the injection point and guard are unchanged.
 
 An earlier version of this patch also set
 `document.documentElement.style.backgroundColor` inside the injection. That
