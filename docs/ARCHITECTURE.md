@@ -26,13 +26,13 @@ payload_offset = 16 + d + pad
 
 `pad` is not an alignment assumption. It is read from the header
 (`pad = b - d - 8`) and validated against `c`. The versions observed so far use
-0 to 3 bytes. A real 2.4.4 archive starts with:
+0 to 3 bytes. A real 2.5.1 archive starts with:
 
 ```text
-4, 3133882, 3133878, 3133874
+4, 3131746, 3131742, 3131740
 ```
 
-That gives `pad = 0` and `payload_offset = 3133890`.
+That gives `pad = 2` and `payload_offset = 3131758`.
 
 `oc_theme/asar.py` rejects any archive whose header does not satisfy these
 relationships, so a future format change fails loudly instead of producing a
@@ -144,7 +144,7 @@ The theme application function builds the CSS string and assigns it to the
 `<style>` element:
 
 ```js
-H8t().textContent=r,document.documentElement.dataset.theme=t,document.documentElement.dataset.colorScheme=n
+L5t().textContent=r,document.documentElement.dataset.theme=t,document.documentElement.dataset.colorScheme=n
 ```
 
 The builder inserts a guarded prefix:
@@ -156,9 +156,10 @@ t===`graphite`&&n===`dark`&&(r+=`:root{...}`),
 The guard means the extra CSS is only added when the selected theme is ours and
 the app is in dark mode, so other themes keep their original appearance and light
 mode stays readable. The builder reads both variable names from the anchor; they
-are not hard-coded. In 2.4.4 the applying function `q8t()` uses `r` for the full
-CSS and `i` for the background color (derived from `G8t(...)`), but the injection
-point and guard are unchanged.
+are not hard-coded. The applying function has been renamed by the minifier over
+releases (`q8t` → `H5t`, with `H8t`/`L5t` setting the stylesheet), but it keeps
+`r` for the full CSS and `i` for the background, so the injection point and guard
+are unchanged.
 
 An earlier version of this patch also set
 `document.documentElement.style.backgroundColor` inside the injection. That
